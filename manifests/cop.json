@@ -1,0 +1,18 @@
+﻿{
+    "game":  "CallOfPripyat_1.6.02",
+    "short":  "cop",
+    "gamedataFiles":  36922,
+    "gamedataGb":  4.69,
+    "topDirs":  [
+                    "ai",
+                    "anims",
+                    "configs",
+                    "levels",
+                    "meshes",
+                    "scripts",
+                    "shaders",
+                    "sounds",
+                    "spawns",
+                    "textures"
+                ]
+}

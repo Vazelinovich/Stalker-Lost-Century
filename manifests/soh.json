@@ -1,0 +1,18 @@
+﻿{
+    "game":  "ShadowOfChernobyl_1.0006",
+    "short":  "soh",
+    "gamedataFiles":  25684,
+    "gamedataGb":  5.73,
+    "topDirs":  [
+                    "ai",
+                    "anims",
+                    "config",
+                    "levels",
+                    "meshes",
+                    "scripts",
+                    "shaders",
+                    "sounds",
+                    "spawns",
+                    "textures"
+                ]
+}

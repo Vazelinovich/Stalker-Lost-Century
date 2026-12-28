@@ -1,0 +1,21 @@
+# Игровые данные (не публикуются)
+Games/
+*.db
+*.db0
+*.db1
+*.db2
+*.db3
+*.db4
+*.db5
+*.db6
+*.db7
+*.db8
+*.db9
+*.xdb
+*.sav
+*.log
+*.mdmp
+*.dds
+*.ogf
+*.ogg
+__pycache__/

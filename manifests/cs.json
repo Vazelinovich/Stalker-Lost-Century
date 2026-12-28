@@ -1,0 +1,18 @@
+﻿{
+    "game":  "ClearSky_1.5.10",
+    "short":  "cs",
+    "gamedataFiles":  26086,
+    "gamedataGb":  4.8,
+    "topDirs":  [
+                    "ai",
+                    "anims",
+                    "configs",
+                    "levels",
+                    "meshes",
+                    "scripts",
+                    "shaders",
+                    "sounds",
+                    "spawns",
+                    "textures"
+                ]
+}

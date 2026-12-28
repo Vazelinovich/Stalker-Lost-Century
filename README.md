@@ -28,6 +28,11 @@ Stalker\
   Downloads\
 ```
 
+## Инструменты моддинга
+
+- `Tools\Modding\Blender-5.2.6` — Blender с аддоном blender-xray (импорт OGF/ANM/уровней)
+- `Tools\Modding\SDK-Farkashed-Edition` — X-Ray SDK (Launcher.exe, компилятор уровней)
+
 ## Инструменты
 
 `tools/unpack_all.ps1` — пакетная распаковка всех `.db`-архивов игры в `gamedata`.

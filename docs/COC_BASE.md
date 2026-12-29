@@ -80,3 +80,11 @@
 - Запуск: `bin\xrEngine.exe -autostart` в рабочей копии. Через ~20 секунд игра дошла до загрузочного экрана Кордона с надписью «Нажмите любую клавишу для перехода к игре» (скриншот `D:\Stalker\Downloads\coc_r6_ingame_check.png`), загрузила уровень `l01_escape` (распакован в `gamedata\levels`) и записала автосохранение в `D:\Stalker\Data\appdata_coc_1.5r6\savedgames\` (`chelo - autosave.scop` 1 382 621 байт + `.scoc`). Процесс отвечал, ~1.3 ГБ памяти.
 - Это подтверждает: старт новой игры без выбора фракции работает, стартовая точка `rookie_village` (Кордон) достижима, `axr_options.ltx` с настройками персонажа читается.
 - Прочие 32 уровня не распаковывались в gamedata — игра использует их из `database\maps\*.db`.
+
+## Повторный запуск после теста пользователя (13:00)
+
+- Пользователь заходил в игру (автосейв 12:46, `axr_options.ltx` сохранён 12:47).
+- **Найдено:** CoC после применения `new_game_*` из `axr_options.ltx` очищает их (в файле после запуска в `[character_creation]` пустые значения `new_game_faction`, `new_game_faction_position`, `new_game_loadout`, `new_game_character_name`, `new_game_character_icon`, `new_game_story_mode`). Значит, полагаться на статический `axr_options.ltx` нельзя.
+- **Исправлено:** в overlay `gamedata\scripts\ui_main_menu.script` добавлена `lc_preset_character_creation()`. При `SKIP_FACTION_SELECTION = true` перед `self:StartGame()` она заново пишет пресет (`character_creation`: `stalker`, `rookie_village`, `Strelok`, `ui_inGame2_Strelok`, loadout) через `axr_main.config:w_value(...)` и `save()`.
+- **Проверено:** запуск `bin\xrEngine.exe -autostart` снова дошёл до загрузочного экрана Кордона, автосейв обновлён 13:02, после старта `character_creation` снова очищен (пресет применялся).
+- Копия обновлённого `ui_main_menu.script` лежит в `overlay\coc_1.5R6\gamedata\scripts\`.

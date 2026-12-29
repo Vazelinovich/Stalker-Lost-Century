@@ -237,8 +237,22 @@ function main_menu:OnButton_new_master_game()
 end
 
 local faction_ui
+-- Lost Century: CoC clears these values after applying them (after new game starts).
+-- So when the faction menu is skipped, write the preset again before every new game.
+local function lc_preset_character_creation()
+	local cfg = axr_main and axr_main.config
+	if not cfg then return end
+	cfg:w_value("character_creation","new_game_faction","stalker")
+	cfg:w_value("character_creation","new_game_faction_position","rookie_village")
+	cfg:w_value("character_creation","new_game_character_name","Strelok")
+	cfg:w_value("character_creation","new_game_character_icon","ui_inGame2_Strelok")
+	cfg:w_value("character_creation","new_game_loadout","money = 500, wpn_pm, ammo_9x18_fmj = 2, novice_outfit, device_torch, bandage = 2, medkit = 1")
+	cfg:save()
+	printf("[lost_century] character preset applied (stalker / rookie_village)")
+end
 function main_menu:ShowFactionUI()
 	if (SKIP_FACTION_SELECTION) then 
+		lc_preset_character_creation()
 		self:StartGame() 
 		return 
 	end

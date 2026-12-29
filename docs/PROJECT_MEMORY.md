@@ -320,3 +320,11 @@
 - Установщик overlay: tools\install_coc_overlay.ps1 (идемпотентный, бэкапы coc_overlay_* в D:\Stalker\Tools\backups).
 - CoC сама переформатировала axr_options.ltx (нормализовала пробелы), значения сохранились: new_game_faction=stalker, rookie_village, Strelok, загрузка money=500, wpn_pm, ammo_9x18_fmj=2, novice_outfit, device_torch, bandage=2, medkit=1.
 - Коммиты: d4697e6 (база CoC + overlay + docs), 04bd496 (установщик overlay).
+
+================================================================
+20. ПОСЛЕ ТЕСТА ПОЛЬЗОВАТЕЛЯ (2026-12-29, ~13:00)
+================================================================
+- Пользователь заходил в игру: автосейв обновился (12:46), axr_options.ltx сохранён 12:47.
+- Найдено: CoC после применения настроек новой игры ОЧИЩАЕТ значения character_creation.new_game_* в axr_options.ltx (new_game_faction, position, loadout, name, icon, story_mode).
+- Исправлено: в overlay gamedata\scripts\ui_main_menu.script добавлена функция lc_preset_character_creation(), которая перед каждым пропуском фракционного меню заново пишет пресет (stalker, rookie_village, Strelok, ui_inGame2_Strelok, loadout money=500+wpn_pm+ammo_9x18_fmj=2+novice_outfit+device_torch+bandage=2+medkit=1) и сохраняет конфиг.
+- Проверено автозапуском -autostart: игра снова доходит до загрузочного экрана Кордона, автосейв обновлён (13:02), значения character_creation после старта снова очищены (значит пресет применялся).

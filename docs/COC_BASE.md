@@ -88,3 +88,10 @@
 - **Исправлено:** в overlay `gamedata\scripts\ui_main_menu.script` добавлена `lc_preset_character_creation()`. При `SKIP_FACTION_SELECTION = true` перед `self:StartGame()` она заново пишет пресет (`character_creation`: `stalker`, `rookie_village`, `Strelok`, `ui_inGame2_Strelok`, loadout) через `axr_main.config:w_value(...)` и `save()`.
 - **Проверено:** запуск `bin\xrEngine.exe -autostart` снова дошёл до загрузочного экрана Кордона, автосейв обновлён 13:02, после старта `character_creation` снова очищен (пресет применялся).
 - Копия обновлённого `ui_main_menu.script` лежит в `overlay\coc_1.5R6\gamedata\scripts\`.
+
+## Все уровни CoC 1.5b R6 распакованы в рабочую gamedata
+
+- Через `tools\unpack_coc_levels_all.ps1` распакованы все 33 архива из `database\maps\*.db`: `l01_escape` (уже был) + 32 остальных, включая `k00_marsh`, `k01_darkscape`, `k02_trucks_cemetery`, `l09_deadcity`, `l10_limansk`, `l10_red_forest`, `l11_hospital`, `l13_generators`, `l13u_warlab`, `fake_start`.
+- Итог: в `gamedata\levels` 33 папки, у всех есть файл `level`; всего в `gamedata` 5525 файлов, 4.64 ГБ. Ошибок распаковки нет, время ~35 с.
+- Вложенные папки `levels\<name>` от `xrUnpacker32` разворачиваются скриптом автоматически.
+- Скрипт можно запускать повторно: уже распакованные уровни (с файлом `level`) пропускаются.

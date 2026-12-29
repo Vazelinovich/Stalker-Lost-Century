@@ -328,3 +328,9 @@
 - Найдено: CoC после применения настроек новой игры ОЧИЩАЕТ значения character_creation.new_game_* в axr_options.ltx (new_game_faction, position, loadout, name, icon, story_mode).
 - Исправлено: в overlay gamedata\scripts\ui_main_menu.script добавлена функция lc_preset_character_creation(), которая перед каждым пропуском фракционного меню заново пишет пресет (stalker, rookie_village, Strelok, ui_inGame2_Strelok, loadout money=500+wpn_pm+ammo_9x18_fmj=2+novice_outfit+device_torch+bandage=2+medkit=1) и сохраняет конфиг.
 - Проверено автозапуском -autostart: игра снова доходит до загрузочного экрана Кордона, автосейв обновлён (13:02), значения character_creation после старта снова очищены (значит пресет применялся).
+
+21. ЭТАП «МИР И КАРТА» (2026-12-29, продолжение)
+- Все 33 уровня CoC распакованы в gamedata\levels (tools\unpack_coc_levels_all.ps1, 0 ошибок, ~35с). gamedata = 5525 файлов / 4.64 ГБ. Игра запускается.
+- Карта КПК CoC уже объединяет все локации: game_maps_single.ltx [level_maps_single] = 33 уровня, [global_map] 1024x2634; plugins\pda_map_spots.ltx — важные точки (аномалии/места) с подписями; тайники через coc_treasure_manager; заказ у Шустрого nimble_orders.
+- Важно для сюжета: при нашем пропуске меню фракций new_game_story_mode не пишется -> CoC уходит в свободную игру (story_mode_disabled + выключены выжигатель/Miracle Machine/Generators). Для кампании Меченого надо выдавать свои задачи ТЧ и держать эти выключатели активными до нужных глав. Детали — в docs\COC_BASE.md.
+- Сюжетные задачи CoC (storyline=true) — в configs\misc\tm_*.ltx; главные - mar_find_doctor_task, turn_off_brain_scorcher, turn_off_brain_machine, main_1..7_search_* (документы лабораторий).

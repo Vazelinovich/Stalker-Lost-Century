@@ -95,3 +95,20 @@
 - Итог: в `gamedata\levels` 33 папки, у всех есть файл `level`; всего в `gamedata` 5525 файлов, 4.64 ГБ. Ошибок распаковки нет, время ~35 с.
 - Вложенные папки `levels\<name>` от `xrUnpacker32` разворачиваются скриптом автоматически.
 - Скрипт можно запускать повторно: уже распакованные уровни (с файлом `level`) пропускаются.
+
+## Как CoC 1.5b R6 выдаёт главный сюжет (важно для кампании Меченого)
+
+- Выдача главных квестов CoC («Найти Доктора», «Выключить выжигатель», «Выключить Miracle Machine») — в `scripts\ui_mm_faction_select.script`, функция `on_game_load` (строки ~96-116). Читается `config:r_value("character_creation","new_game_story_mode",1)` из `axr_options.ltx`.
+- Условие выдачи: `new_game_story_mode == true and story_factions[faction] and not has_alife_info("story_mode_disabled")`.
+  - Тогда выдаёт `mar_find_doctor_task`, `turn_off_brain_scorcher`, `turn_off_brain_machine`.
+  - Иначе (в т.ч. когда мы пропускаем фракционное меню и `new_game_story_mode` не записан) ставит `story_mode_disabled` и выключает Miracle Machine (`yan_labx16_switcher_*_off`), Brain Scorcher (`bar_deactivate_radar_done`), Generators (`warlab_deactivate_generators_done`).
+- `ini_file_ex:r_value(s,k,typ,def)` (`_g.script:1692`): при `typ=1` возвращает булево/строку, при отсутствии ключа — `def`. Отсутствующий `new_game_story_mode` = falsy → ветка свободной игры.
+- Сюжетные задачи (`storyline = true`) лежат в `configs\misc\tm_*.ltx` (marsh, radar, sarcofag, warlab, yantar) и в `main_1..7_search_*` (поиск документов по лабораториям X-18/X-16/X-8/X-10, монолит-контроль, код варлаба).
+- Для кампании Меченого нужно: (1) НЕ ставить `story_mode_disabled`, а выдавать свои задачи ТЧ; (2) держать Brain Scorcher / Miracle Machine / Generators включёнными до нужной главы; (3) заменить/адаптировать `mar_find_doctor_task` и `turn_off_*` цепочку своей (ТЧ: Сидорович → поиск Стрелка → X-18/X-16 → выключение выжигателя → Припять → ЧАЭС; вставка ЗП до Радара; после Припяти — Рыжий лес/Лиманск/Госпиталь/ЧАЭС ЧН).
+
+## Карта КПК CoC (уже готова как каркас)
+
+- `configs\game_maps_single.ltx`: `[level_maps_single]` содержит все 33 уровня; `[global_map]` bound_rect 0,0,1024,2634, `ui\ui_global_map`.
+- `configs\plugins\pda_map_spots.ltx`: «важные области» (аномалии и ключевые места) с русскими подписями `st_*` — переключаются кнопкой «Important areas».
+- Тайники CoC: `scripts\coc_treasure_manager.script` + `plugins\coc_treasure_manager.ltx` (маркер/наводка); рядом `plugins\nimble_orders.ltx` (заказ у Шустрого).
+- Все 33 уровня распакованы в `gamedata\levels` — карту можно дополнять нашими точками, не трогая `database\maps`.

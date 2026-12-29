@@ -1,0 +1,67 @@
+# База: Call of Chernobyl 1.5b R6 (рабочая сборка «Сталкер: Потерянный век»)
+
+Статус: рабочая копия создана, запуск проверен, первый overlay установлен.
+Дата: 2026-12-29.
+
+## Что реально установлено
+
+- Пользователь скачал **Call of Chernobyl 1.5b R6 Full** (`CoC_1.5_R6_full`), распаковал в `C:\Users\chelo\Downloads\CoC_1.5_R6_full` (6,15 ГБ, 76 файлов).
+  Это **не 1.4.22**, как планировалось изначально, а 1.5b R6 (2017): 32-битный движок, 33 карты в `database\maps` (включая `k02_trucks_cemetery`, `l13_generators`, `l13u_warlab`, `fake_start`).
+- Сделана рабочая копия: `D:\Stalker\Games\CallOfChernobyl_1.5_R6`.
+- Оригинал-источник (`Downloads\CoC_1.5_R6_full`) не тронут — держим как эталон.
+- Свой appdata: `D:\Stalker\Data\appdata_coc_1.5r6` (в `fsgame.ltx` рабочей копии `$app_data_root$` переписан; бэкап `D:\Stalker\Tools\backups\CoC_1.5_R6_fsgame_original.ltx`).
+- С рабочей копии сняты read-only атрибуты (`attrib -R`), файлы разблокированы.
+- Чистые скрипты и конфиги для исследования распакованы из архивов игры через `xrUnpacker32.exe`:
+  - `D:\Stalker\Tools\research\coc_r6\configs\configs\` (3171 файл),
+  - `D:\Stalker\Tools\research\coc_r6\scripts\scripts\` (320 файлов).
+  Это исследовательские копии, игра их не читает.
+
+## Проверка запуска
+
+- Запуск: `bin\xrEngine.exe`, рабочая папка = корень копии. Окно «S.T.A.L.K.E.R.: Call of Pripyat».
+- Первый запуск чистой CoC: процесс жив, создан `gamedata\configs\axr_options.ltx`.
+- После overlay: меню на русском, внизу «СТАЛКЕР: Потерянный век» (скриншот в `D:\Stalker\Downloads\coc_r6_menu_check.png`).
+- Лог `appdata_coc_1.5r6\logs\xray_chelo.log` остаётся 0 байт (не сбрасывается на диск до нормального выхода) — для отладки запускать с `-dbg` или иначе.
+
+## Overlay сборки (лежит в `gamedata` рабочей копии)
+
+Файлы overlay сохранены в репозитории: `overlay\coc_1.5R6\gamedata\...`.
+
+| Файл | Что сделано |
+|---|---|
+| `configs\localization.ltx` | `language = rus` — русская локализация (в CoC есть оба языка: rus 67 файлов, eng 66). |
+| `configs\plugins\quick_travel.ltx` | `enable = true` — включён встроенный модуль быстрого перемещения (проводник по смартам, только посещённые точки, проверки боя/перегруза/радиации/выброса). |
+| `scripts\ui_main_menu.script` | `SKIP_FACTION_SELECTION = true` (старт без меню выбора фракции); версия в меню → «СТАЛКЕР: Потерянный век». |
+| `scripts\_g.script` | `GAME_VERSION` → отметка о базе CoC 1.5b r6. |
+| `configs\axr_options.ltx` | `[character_creation]`: `new_game_faction = stalker`, `new_game_faction_position = rookie_village` (Кордон, деревня новичков), имя `Strelok`, иконка `ui_inGame2_Strelok`, стартовый набор `money = 500, wpn_pm, ammo_9x18_fmj = 2, novice_outfit, device_torch, bandage = 2, medkit = 1`. |
+
+Копия `axr_options.template.ltx` в репозитории — шаблон; сама игра перезаписывает `axr_options.ltx` при смене настроек.
+
+## Как устроен старт новой игры в CoC 1.5b R6 (важно для дальнейшей интеграции)
+
+- `ui_main_menu.script`: `OnButton_new_*_game()` → `ShowFactionUI()`. Если `SKIP_FACTION_SELECTION = true` → сразу `self:StartGame()`.
+- `axr_main.config` = `ini_file_ex("axr_options.ltx", true)` (`axr_main.script`).
+- `ui_mm_faction_select.script`:
+  - `on_game_load` читает `character_creation.new_game_*` из `axr_options.ltx`: фракцию, точку старта, имя, иконку, экипировку;
+  - выставляет `db.actor:set_character_community("actor_"..faction, 0, 0)`;
+  - `set_profile_name("actor_"..faction)`, выдаёт деньги/предметы из `new_game_loadout`;
+  - при `new_game_story_mode` выдаёт главные квесты CoC (`mar_find_doctor_task`, `turn_off_brain_scorcher`, `turn_off_brain_machine`) — **для нашей кампании это нужно отключать/заменять**;
+  - `actor_on_first_update` делает `ChangeLevel(start_pos, lvid, gvid, VEC_ZERO)`.
+- Точка `rookie_village` в `plugins\player_start_locations.ltx`: gvid=453, lvid=45298, x=-207.87, y=-22.54, z=-128.48.
+- Список фракций жёстко в `faction_ui` (`stalker, bandit, csky, dolg, freedom, killer, army, ecolog, monolith`); в `ui_mm_faction_select.script` есть `story_factions` таблица.
+- **Старт новой игры через `SKIP_FACTION_SELECTION` ещё не подтверждён в игре**: нужно проверить кликом «Новая игра» (пользователь тестирует вручную).
+
+## Что уже есть в CoC 1.5b R6 (полезно для нашей цели)
+
+- `scripts\fast_travel.script` + `plugins\quick_travel.ltx`: быстрые перемещения (настраивается по фракциям; список смартов).
+- `plugins\`: `coc_treasure_manager.ltx`, `encyclopedia.ltx`, `itms_manager.ltx`, `news_tips_icons.ltx`, `nimble_orders.ltx`, `pda_map_spots.ltx`, `player_loadouts.ltx`, `player_portraits.ltx`, `player_start_locations.ltx`, `quick_travel.ltx`, `radio_music.ltx`, `sleep_deprivation.ltx`, `spawner_blacklist.ltx`.
+- Механики CoC 1.5b R6 (по changelog): A-Life на 32 уровня, выбросы/psi-штормы, артефакты, сон, голод (опция `sleep_deprived`), апгрейды, случайные задания, война группировок (в 1.5 R6 есть `warfare_presets`), костры, компаньоны.
+- Карта: `game_maps_single.ltx` — единая раскладка на 1024×2634, `ui_global_map`; список `[level_maps_single]` содержит все 32 уровня, включая `l13_generators`, `k01_darkscape`, `k02_trucks_cemetery`, `l09_deadcity`.
+- В архиве `database\configs` есть `text\rus` (русская локализация CoC).
+
+## Важные заметки на будущее
+
+- Наша задача — не CoC-свободная игра, а кампания вокруг Меченого по ТЧ. Поэтому от CoC берём мир, локации, механики, но сюжетную логику (story mode, старт, швы) придётся заменять своей.
+- CoC 1.5b R6 — 32-битная сборка (x86 dll в `bin`). OGSR x64 как альтернатива остаётся в стороне: решение о движке отложено до сравнения, но фактическая база сейчас — CoC 1.5b R6.
+- Старая OGSR-копия `D:\Stalker\Games\CallOfPripyat_OGSR_3.615` оставлена как есть (по просьбе пользователя).
+- Настройки графики по умолчанию: средне-низкий, ванильно (пока не выставлялись — CoC создаст `axr_options.ltx` / `user.ltx` при запуске; `appdata_coc_1.5r6` пока без `user.ltx`).

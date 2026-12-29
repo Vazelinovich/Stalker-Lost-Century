@@ -1,0 +1,462 @@
+{
+  "width": 3072,
+  "height": 3072,
+  "cell": 512,
+  "levels": {
+    "l01_escape": {
+      "title": "Кордон (ТЧ)",
+      "game": "soc",
+      "row": 0,
+      "col": 0,
+      "texture": "map\\map_soc_escape",
+      "global_rect": [
+        141.6,
+        4.0,
+        370.4,
+        462.0
+      ]
+    },
+    "l02_garbage": {
+      "title": "Свалка (ТЧ)",
+      "game": "soc",
+      "row": 0,
+      "col": 1,
+      "texture": "map\\map_soc_garbage",
+      "global_rect": [
+        546.3,
+        4.0,
+        989.7,
+        462.0
+      ]
+    },
+    "l03_agroprom": {
+      "title": "Агропром (ТЧ)",
+      "game": "soc",
+      "row": 0,
+      "col": 2,
+      "texture": "map\\map_soc_agroprom",
+      "global_rect": [
+        1039.56,
+        4.0,
+        1520.44,
+        462.0
+      ]
+    },
+    "l03u_agr_underground": {
+      "title": "Подземелья Агропрома",
+      "game": "soc",
+      "row": 0,
+      "col": 3,
+      "texture": "map\\map_agr_underground",
+      "global_rect": [
+        1673.93,
+        4.0,
+        1910.07,
+        462.0
+      ]
+    },
+    "l04_darkvalley": {
+      "title": "Тёмная долина (ТЧ)",
+      "game": "soc",
+      "row": 0,
+      "col": 4,
+      "texture": "map\\map_soc_darkvalley",
+      "global_rect": [
+        2075.0,
+        4.0,
+        2533.0,
+        462.0
+      ]
+    },
+    "l04u_labx18": {
+      "title": "Лаборатория X-18",
+      "game": "soc",
+      "row": 0,
+      "col": 5,
+      "texture": "map\\map_labx18_map",
+      "global_rect": [
+        2625.15,
+        4.0,
+        3006.85,
+        462.0
+      ]
+    },
+    "l05_bar": {
+      "title": "Бар «100 рентген»",
+      "game": "soc",
+      "row": 1,
+      "col": 0,
+      "texture": "map\\map_bar",
+      "global_rect": [
+        141.5,
+        516.0,
+        370.5,
+        974.0
+      ]
+    },
+    "l06_rostok": {
+      "title": "Росток",
+      "game": "soc",
+      "row": 1,
+      "col": 1,
+      "texture": "map\\map_rostok",
+      "global_rect": [
+        653.5,
+        516.0,
+        882.5,
+        974.0
+      ]
+    },
+    "l07_military": {
+      "title": "Армейские склады",
+      "game": "soc",
+      "row": 1,
+      "col": 2,
+      "texture": "map\\map_soc_military",
+      "global_rect": [
+        1051.0,
+        516.0,
+        1509.0,
+        974.0
+      ]
+    },
+    "l08_yantar": {
+      "title": "Янтарь (ТЧ)",
+      "game": "soc",
+      "row": 1,
+      "col": 3,
+      "texture": "map\\map_soc_yantar",
+      "global_rect": [
+        1563.41,
+        516.0,
+        2020.59,
+        974.0
+      ]
+    },
+    "l08u_brainlab": {
+      "title": "Лаборатория X-16",
+      "game": "soc",
+      "row": 1,
+      "col": 4,
+      "texture": "map\\map_mind",
+      "global_rect": [
+        2053.0,
+        692.07,
+        2555.0,
+        797.93
+      ]
+    },
+    "l10_radar": {
+      "title": "Радар",
+      "game": "soc",
+      "row": 1,
+      "col": 5,
+      "texture": "map\\map_soc_radar",
+      "global_rect": [
+        2588.6,
+        516.0,
+        3043.4,
+        974.0
+      ]
+    },
+    "l10u_bunker": {
+      "title": "Бункер Радара",
+      "game": "soc",
+      "row": 2,
+      "col": 0,
+      "texture": "map\\map_stub_no_map",
+      "global_rect": [
+        27.0,
+        1028.0,
+        485.0,
+        1486.0
+      ]
+    },
+    "l11_pripyat": {
+      "title": "Припять (ТЧ)",
+      "game": "soc",
+      "row": 2,
+      "col": 1,
+      "texture": "map\\map_soc_pripyat",
+      "global_rect": [
+        561.84,
+        1028.0,
+        974.16,
+        1486.0
+      ]
+    },
+    "l12_stancia": {
+      "title": "ЧАЭС — станция",
+      "game": "soc",
+      "row": 2,
+      "col": 2,
+      "texture": "map\\map_aes_1",
+      "global_rect": [
+        1042.85,
+        1028.0,
+        1517.15,
+        1486.0
+      ]
+    },
+    "l12_stancia_2": {
+      "title": "ЧАЭС — саркофаг",
+      "game": "soc",
+      "row": 2,
+      "col": 3,
+      "texture": "map\\map_aes_1",
+      "global_rect": [
+        1554.85,
+        1028.0,
+        2029.15,
+        1486.0
+      ]
+    },
+    "l12u_control_monolith": {
+      "title": "Управление Монолитом",
+      "game": "soc",
+      "row": 2,
+      "col": 4,
+      "texture": "map\\map_stub_no_map",
+      "global_rect": [
+        2075.0,
+        1028.0,
+        2533.0,
+        1486.0
+      ]
+    },
+    "l12u_sarcofag": {
+      "title": "Саркофаг (ТЧ)",
+      "game": "soc",
+      "row": 2,
+      "col": 5,
+      "texture": "map\\map_stub_no_map",
+      "global_rect": [
+        2587.0,
+        1028.0,
+        3045.0,
+        1486.0
+      ]
+    },
+    "marsh": {
+      "title": "Болота (ЧН)",
+      "game": "cs",
+      "row": 3,
+      "col": 0,
+      "texture": "map\\map_marsh",
+      "global_rect": [
+        27.0,
+        1540.0,
+        485.0,
+        1998.0
+      ]
+    },
+    "escape": {
+      "title": "Кордон (ЧН)",
+      "game": "cs",
+      "row": 3,
+      "col": 1,
+      "texture": "map\\map_escape",
+      "global_rect": [
+        653.5,
+        1540.0,
+        882.5,
+        1998.0
+      ]
+    },
+    "garbage": {
+      "title": "Свалка (ЧН)",
+      "game": "cs",
+      "row": 3,
+      "col": 2,
+      "texture": "map\\map_garbage",
+      "global_rect": [
+        1054.01,
+        1540.0,
+        1505.99,
+        1998.0
+      ]
+    },
+    "agroprom": {
+      "title": "Агропром (ЧН)",
+      "game": "cs",
+      "row": 3,
+      "col": 3,
+      "texture": "map\\map_agroprom",
+      "global_rect": [
+        1563.0,
+        1540.0,
+        2021.0,
+        1998.0
+      ]
+    },
+    "agroprom_underground": {
+      "title": "Подземелья Агропрома (ЧН)",
+      "game": "cs",
+      "row": 3,
+      "col": 4,
+      "texture": "map\\map_agroprom_underground",
+      "global_rect": [
+        2189.5,
+        1540.0,
+        2418.5,
+        1998.0
+      ]
+    },
+    "darkvalley": {
+      "title": "Тёмная долина (ЧН)",
+      "game": "cs",
+      "row": 3,
+      "col": 5,
+      "texture": "map\\map_darkvalley",
+      "global_rect": [
+        2701.5,
+        1540.0,
+        2930.5,
+        1998.0
+      ]
+    },
+    "yantar": {
+      "title": "Янтарь (ЧН)",
+      "game": "cs",
+      "row": 4,
+      "col": 0,
+      "texture": "map\\map_yantar",
+      "global_rect": [
+        27.0,
+        2052.0,
+        485.0,
+        2510.0
+      ]
+    },
+    "military": {
+      "title": "Военные склады (ЧН)",
+      "game": "cs",
+      "row": 4,
+      "col": 1,
+      "texture": "map\\map_military",
+      "global_rect": [
+        539.0,
+        2052.0,
+        997.0,
+        2510.0
+      ]
+    },
+    "red_forest": {
+      "title": "Красный лес",
+      "game": "cs",
+      "row": 4,
+      "col": 2,
+      "texture": "map\\map_red_forest",
+      "global_rect": [
+        1051.0,
+        2052.0,
+        1509.0,
+        2510.0
+      ]
+    },
+    "limansk": {
+      "title": "Лиманск",
+      "game": "cs",
+      "row": 4,
+      "col": 3,
+      "texture": "map\\map_limansk",
+      "global_rect": [
+        1677.5,
+        2052.0,
+        1906.5,
+        2510.0
+      ]
+    },
+    "hospital": {
+      "title": "Госпиталь",
+      "game": "cs",
+      "row": 4,
+      "col": 4,
+      "texture": "map\\map_hospital",
+      "global_rect": [
+        2189.5,
+        2052.0,
+        2418.5,
+        2510.0
+      ]
+    },
+    "stancia_2": {
+      "title": "ЧАЭС (ЧН)",
+      "game": "cs",
+      "row": 4,
+      "col": 5,
+      "texture": "map\\map_stancia_2",
+      "global_rect": [
+        2565.0,
+        2155.5,
+        3067.0,
+        2406.5
+      ]
+    },
+    "zaton": {
+      "title": "Затон",
+      "game": "cop",
+      "row": 5,
+      "col": 0,
+      "texture": "map\\map_zaton",
+      "global_rect": [
+        27.0,
+        2564.0,
+        485.0,
+        3022.0
+      ]
+    },
+    "jupiter": {
+      "title": "Юпитер",
+      "game": "cop",
+      "row": 5,
+      "col": 1,
+      "texture": "map\\map_jupiter",
+      "global_rect": [
+        539.0,
+        2564.0,
+        997.0,
+        3022.0
+      ]
+    },
+    "jupiter_underground": {
+      "title": "Подземелья Юпитера",
+      "game": "cop",
+      "row": 5,
+      "col": 2,
+      "texture": "map\\map_jupiter_underground",
+      "global_rect": [
+        1051.0,
+        2564.0,
+        1509.0,
+        3022.0
+      ]
+    },
+    "pripyat": {
+      "title": "Припять (ЗП)",
+      "game": "cop",
+      "row": 5,
+      "col": 3,
+      "texture": "map\\map_pripyat",
+      "global_rect": [
+        1563.0,
+        2564.0,
+        2021.0,
+        3022.0
+      ]
+    },
+    "labx8": {
+      "title": "Лаборатория X-8",
+      "game": "cop",
+      "row": 5,
+      "col": 4,
+      "texture": "map\\map_labx8",
+      "global_rect": [
+        2075.0,
+        2564.0,
+        2533.0,
+        3022.0
+      ]
+    }
+  }
+}

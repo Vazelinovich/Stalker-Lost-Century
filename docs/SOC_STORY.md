@@ -43,3 +43,19 @@
 - [ ] Перенести/адаптировать `tasks_escape.xml` и `info_escape.xml` ТЧ как стартовую главу.
 - [ ] Заменить `story_mode_disabled` на выдачу задач ТЧ (в overlay `ui_mm_faction_select.script` или отдельном сценарии).
 - [ ] Проверить вертикальный срез: «Сидорович → задание → выполнение → награда → сейв/загрузка».
+
+## Сопоставление NPC Кордона: ТЧ ↔ CoC 1.5b R6
+
+CoC переименовал NPC Кордона на «2.12» (поселение), а не скопировал ТЧ-имена:
+
+| ТЧ (`character_desc_escape.xml`) | CoC 1.5b R6 (`character_desc_escape.xml`) |
+|---|---|
+| `escape_trader` (Сидорович) | `esc_2_12_stalker_trader` |
+| `esc_shustryi` (Шустрый) | `esc_2_12_stalker_nimble` |
+| `esc_wolf` (Волк) | `esc_2_12_stalker_wolf` |
+| `esc_fanat` (Фанат) | `esc_2_12_stalker_fanat` |
+| — | `esc_smart_terrain_5_7_loner_mechanic_stalker` (механик, нового нет в ТЧ) |
+
+ТЧ-имена `escape_trader`/`esc_wolf`/`esc_fanat`/`esc_shustryi` в CoC отсутствуют как id. Значит, перенос квестов ТЧ требует либо (а) ссылаться на CoC-имена NPC, либо (б) добавить ТЧ-профили как доп. NPC. Проще (а): использовать CoC-персонажей, привязав к ним сюжетные диалоги/задачи ТЧ.
+
+Прочие ТЧ-NPC Кордона (раненый `esc_tutorial_wounded`, проводник `esc_provodnik`, военные на блокпосте) в CoC-списке нет — их роль покрыта механиками CoC (проводник = fast_travel) или переносится отдельно.

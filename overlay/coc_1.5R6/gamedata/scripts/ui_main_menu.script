@@ -27,8 +27,18 @@ end
 function main_menu:__finalize()
 end
 
+local LOST_CENTURY_AUTOSTART_FRAMES = 45
 function main_menu:Update()
 	CUIScriptWnd.Update(self)
+	-- Lost Century: optional test autostart via command line "-autostart"
+	if not main_menu.lc_autostart_done and string.find(command_line(), "%-autostart") then
+		main_menu.lc_autostart_frames = (main_menu.lc_autostart_frames or 0) + 1
+		if main_menu.lc_autostart_frames >= LOST_CENTURY_AUTOSTART_FRAMES then
+			main_menu.lc_autostart_done = true
+			printf("[lost_century] autostart new game")
+			self:OnButton_new_novice_game()
+		end
+	end
 	-- Warning messages timer 
 	if (self.msg_wnd_timer) then 
 		self.msg_wnd_timer = self.msg_wnd_timer - 1
